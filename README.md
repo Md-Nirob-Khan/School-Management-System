@@ -1,66 +1,55 @@
-# Bayes Vai School Management System
+# 🏫 Bayes Vai School Management System
 
-A comprehensive Laravel-based school management system designed for educational institutions to manage students, teachers, classes, attendance, results, and more.
+A comprehensive Laravel-based school management system with role-based access control for administrators, teachers, and students.
 
-## 🎓 Features
+## 🌟 Features
 
-### Core Modules
-- **School Profile Management** - Store and manage school information
-- **User Authentication & Authorization** - Role-based access control (Admin, Teacher, Student, Parent)
-- **Student Management** - Complete student lifecycle management
-- **Teacher Management** - Teacher profiles and assignments
-- **Class & Section Management** - Academic structure organization
-- **Subject Management** - Curriculum and subject tracking
-- **Attendance Management** - Daily attendance tracking with reports
-- **Exam & Result Management** - Exam creation and result processing
-- **Fee Management** - Student fee tracking and payment management
-- **Timetable Management** - Class schedule management
-- **Notification System** - School announcements and communications
+### 👨‍💼 **Admin Module**
+- **Student Management** - Complete CRUD operations for student records
+- **Teacher Management** - Full teacher profile and assignment management
+- **Class Management** - Academic class and section administration
+- **School Profile** - Institution information and settings management
 
-### Role-Based Access
+### 👨‍🏫 **Teacher Module**
+- **Dashboard** - Personalized statistics and overview
+- **Attendance Management** - Mark and track student attendance
+- **Results Management** - Create, edit, and manage exam results
+- **Student List** - View assigned class students
+- **Timetable** - Weekly class schedule management
+- **Profile Management** - Personal information and CV management
 
-#### 👨‍💼 Admin
-- Full access to all modules
-- Manage school profile
-- Add/Edit/Delete students, teachers, classes
-- Generate reports
-- System configuration
+### 👨‍🎓 **Student Module**
+- **Dashboard** - Academic overview and statistics
+- **Attendance History** - View personal attendance records
+- **Results** - Exam results and performance tracking
+- **Fees** - Fee records and payment status
+- **Timetable** - Personal class schedule
+- **Profile** - Complete student information
 
-#### 👨‍🏫 Teacher
-- View assigned students
-- Mark attendance
-- Enter exam results
-- View class timetables
-- Generate class reports
+## 🛠️ Technology Stack
 
-#### 👨‍🎓 Student
-- View personal profile
-- Check attendance history
-- View exam results
-- Access class timetable
-- View fee status
+- **Backend:** Laravel 12.x
+- **Database:** MySQL
+- **Frontend:** Bootstrap 5 + Font Awesome
+- **Authentication:** Laravel Breeze
+- **Role Management:** Spatie Laravel Permission
+- **File Storage:** Laravel Storage
+- **Asset Compilation:** Vite
 
-#### 👨‍👩‍👧‍👦 Parent
-- Monitor child's progress
-- View attendance reports
-- Check academic results
-- Access fee information
-- View school announcements
+## 📋 Requirements
+
+- PHP 8.2+
+- Composer
+- MySQL 8.0+
+- Node.js & NPM
+- Git
 
 ## 🚀 Installation
 
-### Prerequisites
-- PHP 8.1 or higher
-- Composer
-- MySQL 5.7 or higher
-- Node.js (for asset compilation)
-
-### Setup Instructions
-
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd school-management-system
+   git clone https://github.com/Md-Nirob-Khan/School-Management-System.git
+   cd School-Management-System
    ```
 
 2. **Install PHP dependencies**
@@ -73,21 +62,15 @@ A comprehensive Laravel-based school management system designed for educational 
    npm install
    ```
 
-4. **Environment configuration**
+4. **Environment setup**
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-5. **Configure database in `.env`**
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=your_database_name
-   DB_USERNAME=your_username
-   DB_PASSWORD=your_password
-   ```
+5. **Configure database**
+   - Update `.env` file with your database credentials
+   - Set `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
 
 6. **Run migrations and seeders**
    ```bash
@@ -99,171 +82,169 @@ A comprehensive Laravel-based school management system designed for educational 
    npm run build
    ```
 
-8. **Start the development server**
+8. **Start the server**
    ```bash
    php artisan serve
    ```
 
-## 🔐 Default Login Credentials
-
-After running the seeder, you can login with these default accounts:
+## 👥 Default User Accounts
 
 ### Admin Account
-- **Email:** admin@school.com
-- **Password:** password
-- **Role:** Admin
+- **Email:** `admin@school.com`
+- **Password:** `password`
+- **Role:** Administrator
 
 ### Teacher Account
-- **Email:** sarah.johnson@school.com
-- **Password:** password
+- **Email:** `teacher@school.com`
+- **Password:** `password`
 - **Role:** Teacher
 
 ### Student Account
-- **Email:** ahmed.hassan@school.com
-- **Password:** password
+- **Email:** `test@example.com`
+- **Password:** `password`
 - **Role:** Student
-
-## 📊 Database Structure
-
-### Core Tables
-- `users` - User authentication and roles
-- `school_profiles` - School information
-- `classes` - Academic classes (1-12)
-- `sections` - Class sections (A, B, C)
-- `subjects` - Academic subjects
-- `students` - Student profiles
-- `teachers` - Teacher profiles
-- `attendances` - Daily attendance records
-- `exams` - Exam information
-- `results` - Student exam results
-- `fees` - Fee management
-- `timetables` - Class schedules
-- `notifications` - School announcements
-
-### Pivot Tables
-- `class_subject` - Many-to-many relationship between classes and subjects
-- `teacher_subject` - Many-to-many relationship between teachers and subjects
-
-## 🎨 Technology Stack
-
-- **Backend:** Laravel 11 (PHP Framework)
-- **Frontend:** Bootstrap 5, Blade Templates
-- **Database:** MySQL
-- **Authentication:** Laravel Breeze
-- **Authorization:** Spatie Laravel Permission
-- **Icons:** Font Awesome
-- **Styling:** Custom CSS with Bootstrap
 
 ## 📁 Project Structure
 
 ```
 school-management-system/
 ├── app/
-│   ├── Http/Controllers/     # Application controllers
-│   ├── Models/              # Eloquent models
-│   └── Http/Middleware/     # Custom middleware
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/          # Admin controllers
+│   │   │   ├── Teacher/        # Teacher controllers
+│   │   │   └── Student/        # Student controllers
+│   │   └── Middleware/
+│   └── Models/                 # Eloquent models
 ├── database/
-│   ├── migrations/          # Database migrations
-│   └── seeders/            # Database seeders
+│   ├── migrations/             # Database migrations
+│   └── seeders/               # Database seeders
 ├── resources/
-│   └── views/              # Blade templates
-│       ├── dashboard/      # Dashboard views
-│       ├── admin/          # Admin views
-│       ├── students/       # Student views
-│       └── teachers/       # Teacher views
-├── routes/
-│   └── web.php            # Web routes
-└── public/                # Public assets
+│   └── views/
+│       ├── admin/             # Admin views
+│       ├── teacher/           # Teacher views
+│       ├── student/           # Student views
+│       └── layouts/           # Layout templates
+└── routes/
+    └── web.php               # Web routes
 ```
 
-## 🔧 Configuration
+## 🔐 Role-Based Access Control
 
-### School Profile
-The system comes pre-configured with:
-- **School Name:** Bayes Vai School
-- **Address:** Malaysia
-- **Contact:** 01128979705
-- **Email:** nirob.auc@gmail.com
-- **Academic Year:** 2025-2026
+The system implements role-based access control with the following roles:
 
-### Sample Data
-The seeder creates:
-- 12 classes (Class 1-12)
-- 3 sections per class (A, B, C)
-- 12 subjects (Mathematics, English, Science, etc.)
-- Sample admin, teacher, and student accounts
+- **Admin:** Full system access and management
+- **Teacher:** Class and student management within assigned subjects
+- **Student:** Personal academic information access
 
-## 📈 Features in Detail
+## 📊 Database Schema
 
-### Student Management
-- Add/Edit/Delete students
-- Assign to classes and sections
-- Upload student photos
-- Search and filter students
-- Generate student reports
+### Core Tables
+- `users` - User authentication and roles
+- `students` - Student information and profiles
+- `teachers` - Teacher information and assignments
+- `school_classes` - Academic classes
+- `sections` - Class sections
+- `subjects` - Academic subjects
+- `attendances` - Student attendance records
+- `exams` - Examination information
+- `results` - Student exam results
+- `fees` - Student fee records
+- `timetables` - Class schedules
+- `school_profiles` - Institution information
 
-### Attendance Management
-- Daily attendance marking
-- Multiple status options (Present, Absent, Late, Leave)
-- Attendance reports by class, section, or individual
-- Monthly attendance summaries
+## 🎨 UI Features
 
-### Result Management
-- Create exams for different classes
-- Enter marks for each subject
-- Automatic grade calculation
-- Generate report cards
-- Performance analytics
+- **Responsive Design** - Works on all device sizes
+- **Modern Interface** - Bootstrap 5 with custom styling
+- **School Theme** - Educational color scheme and icons
+- **Interactive Elements** - Dynamic forms and tables
+- **Status Indicators** - Color-coded badges and alerts
+- **Photo Management** - Profile picture upload and display
 
-### Fee Management
-- Set up fee structures
-- Track payments
-- Generate fee receipts
-- Payment status reports
+## 🔧 Key Features
+
+### For Administrators
+- Complete student and teacher management
+- Class and section administration
+- School profile configuration
+- System statistics and reports
+
+### For Teachers
+- Attendance marking with remarks
+- Result entry and management
+- Class timetable viewing
+- Student list management
+- Profile and CV management
+
+### For Students
+- Personal dashboard with statistics
+- Attendance history viewing
+- Exam results tracking
+- Fee status monitoring
+- Class timetable access
+- Profile information
 
 ## 🚀 Deployment
 
 ### Production Setup
 1. Set `APP_ENV=production` in `.env`
 2. Configure production database
-3. Set up web server (Apache/Nginx)
-4. Configure SSL certificate
-5. Set up backup procedures
+3. Set up file storage (AWS S3 recommended)
+4. Configure web server (Apache/Nginx)
+5. Set up SSL certificate
+6. Configure backup system
 
-### Security Considerations
-- Use strong passwords
-- Enable HTTPS
-- Regular security updates
-- Database backups
-- Input validation and sanitization
+### Environment Variables
+```env
+APP_NAME="Bayes Vai School Management System"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-domain.com
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=your_database
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+
+SESSION_DRIVER=file
+CACHE_DRIVER=file
+QUEUE_CONNECTION=sync
+```
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Md Nirob Khan**
+- GitHub: [@Md-Nirob-Khan](https://github.com/Md-Nirob-Khan)
+
+## 🙏 Acknowledgments
+
+- Laravel Framework
+- Bootstrap Team
+- Font Awesome
+- Spatie Laravel Permission Package
+- All contributors and testers
 
 ## 📞 Support
 
 For support and questions:
-- **Email:** nirob.auc@gmail.com
-- **Phone:** 01128979705
-
-## 🔄 Version History
-
-- **v1.0.0** - Initial release with core modules
-- Role-based authentication
-- Student and teacher management
-- Attendance and result tracking
-- Fee management system
+- Create an issue on GitHub
+- Contact: [Your Email]
 
 ---
 
-**Developed for Bayes Vai School** 🎓
-*Empowering education through technology*
+**⭐ Star this repository if you find it helpful!**
